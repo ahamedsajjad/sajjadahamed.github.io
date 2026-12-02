@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teaching — Sajjad Ahamed</title>
-<meta name="description" content="Courses taught by Sajjad Ahamed at Wayne State University, including political science statistics, peace and conflict studies, and science, technology, and war.">
+<title>Teaching Experience — Sajjad Ahamed</title>
+<meta name="description" content="Courses taught by Sajjad Ahamed at Wayne State University as Instructor of Record and Teaching Assistant.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -106,6 +106,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 }
 </style>
 <style>
+
 .entry{margin:0 0 1.45rem}
 .entry:last-child{margin-bottom:0}
 .entry p{margin:0}
@@ -141,10 +142,34 @@ ul.plain li::before{
 }
 .dl:hover{background:#243B52}
 .updated{font-family:"Archivo",system-ui,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+
+.intro{margin:0 0 2.4rem}
+.pub{margin:0 0 2.6rem;padding:0 0 2.2rem;border-bottom:1px solid var(--rule)}
+.pub:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.pub .cite{margin:0 0 1rem}
+.abs-label{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.13em;
+  color:var(--muted);margin:0 0 .35rem;
+}
+.pub .abs{margin:0;font-size:1rem;line-height:1.65}
+.tag{
+  display:inline-block;font-family:"Archivo",system-ui,sans-serif;font-size:.64rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--accent);
+  border:1px solid rgba(46,74,102,.35);border-radius:2rem;padding:.12rem .55rem;margin-left:.3rem;vertical-align:.12em;
+}
+.diss .title{margin:0 0 .6rem}
+.meta-line{color:var(--muted);font-size:1rem;margin:0}
+.data .entry{margin-bottom:2rem}
+.data p.name{margin:0 0 .4rem;font-weight:500}
+.role{margin:0 0 .2rem}
+.role strong{font-weight:500}
+.closing{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+
 </style>
 
 <style>
-/* Statements dropdown */
+/* Navigation dropdowns */
 .brand{white-space:nowrap}
 nav{align-items:center;gap:1.25rem}
 .dd{position:relative;display:flex;align-items:center}
@@ -180,7 +205,7 @@ nav .dd-menu a:hover,nav .dd-menu a[aria-current="page"]{color:var(--ink);backgr
   nav{position:relative}
   nav{gap:.55rem 1.1rem}
   .dd{position:static}
-  .dd-menu{left:0;right:0;top:auto;margin-top:.6rem;min-width:0}
+  .dd-menu{left:0;right:0;top:calc(100% + .6rem);min-width:0}
 }
 </style>
 </head>
@@ -190,13 +215,22 @@ nav .dd-menu a:hover,nav .dd-menu a[aria-current="page"]{color:var(--ink);backgr
 <header class="site">
   <a class="brand" href="index.html">Sajjad Ahamed</a>
   <nav aria-label="Main">
-    <a href="research.html">Research</a>
-    <a href="teaching.html" aria-current="page">Teaching</a>
     <div class="dd">
-      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="statements-menu">Statements</button>
-      <ul class="dd-menu" id="statements-menu">
-        <li><a href="teaching-philosophy.html">Teaching Philosophy</a></li>
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="research-menu">Research</button>
+      <ul class="dd-menu" id="research-menu">
         <li><a href="research-statement.html">Research Statement</a></li>
+        <li><a href="publications.html">Published Articles</a></li>
+        <li><a href="research-in-progress.html">Research in Progress</a></li>
+        <li><a href="data-projects.html">Data Projects</a></li>
+        <li><a href="conferences.html">Conference</a></li>
+        <li><a href="research-support.html">Academic Research Support</a></li>
+      </ul>
+    </div>
+    <div class="dd">
+      <button class="dd-btn current" type="button" aria-expanded="false" aria-controls="teaching-menu">Teaching</button>
+      <ul class="dd-menu" id="teaching-menu">
+        <li><a href="teaching.html" aria-current="page">Teaching Experience</a></li>
+        <li><a href="teaching-philosophy.html">Teaching Philosophy</a></li>
       </ul>
     </div>
     <a href="cv.html">CV</a>
@@ -206,43 +240,42 @@ nav .dd-menu a:hover,nav .dd-menu a[aria-current="page"]{color:var(--ink);backgr
 </header>
 
 <main>
-  <h1 class="page">Teaching</h1>
+  <h1 class="page">Teaching Experience</h1>
 
-  <p>I have taught in the Department of Political Science at Wayne State University since 2022, as both Instructor of Record and Teaching Assistant.</p>
+  <p class="intro">I have taught in the Department of Political Science at Wayne State University since 2022, as both Instructor of Record and Teaching Assistant.</p>
 
   <section>
-    <h2 class="label">Course Instructor</h2>
-
+    <h2 class="label">Instructor of Record</h2>
     <div class="course">
       <p class="title">Introduction to Peace and Conflict Studies</p>
-      <p class="terms">Spring 2024 &middot; Spring 2025 &middot; Spring/Summer 2026</p>
+      <p class="terms">Online &middot; Spring 2024 &middot; Spring 2025 &middot; Spring&ndash;Summer 2026</p>
     </div>
 
     <div class="course">
       <p class="title">Science, Technology, and War</p>
-      <p class="terms">Winter 2026</p>
+      <p class="terms">Online &middot; Winter 2026</p>
     </div>
 
     <div class="course">
       <p class="title">Understanding Political Science Statistics</p>
-      <p class="terms">Fall 2024 &middot; Winter 2025 &middot; Fall 2025</p>
+      <p class="terms">In person &middot; Fall 2024 &middot; Winter 2025 &middot; Fall 2025</p>
     </div>
 
     <div class="course">
       <p class="title">American Government</p>
-      <p class="terms">Spring/Summer 2023</p>
+      <p class="terms">Online &middot; Spring&ndash;Summer 2023</p>
     </div>
   </section>
 
   <section>
     <h2 class="label">Teaching Assistant</h2>
-
     <div class="course">
       <p class="title">American Government</p>
-      <p class="terms">Fall 2022 &middot; Winter 2023</p>
+      <p class="terms">Online &middot; Fall 2022 &middot; Winter 2023</p>
     </div>
   </section>
 
+  <p class="closing">Sample syllabi and teaching evaluations are available <a href="mailto:sajjad.ahamed@wayne.edu?subject=Request%20for%20sample%20syllabi%20and%20teaching%20evaluations">on request</a>.</p>
 </main>
 
 <footer>
