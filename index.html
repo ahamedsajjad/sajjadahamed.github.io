@@ -179,6 +179,7 @@ nav{align-items:center;gap:1.25rem}
   box-shadow:0 10px 28px rgba(27,28,30,.08);
 }
 .dd.open .dd-menu{display:block}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-.8rem;height:.8rem}
 nav .dd-menu a{
   display:block;padding:.6rem 1rem;border-bottom:0;white-space:nowrap;
 }
@@ -297,24 +298,40 @@ nav .dd-menu a:hover,nav .dd-menu a[aria-current="page"]{color:var(--ink);backgr
 <script>
 (function(){
   var dds=document.querySelectorAll('.dd');
-  function close(dd){dd.classList.remove('open');dd.querySelector('.dd-btn').setAttribute('aria-expanded','false');}
+  var canHover=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function setOpen(dd,o){
+    dd.classList.toggle('open',o);
+    dd.querySelector('.dd-btn').setAttribute('aria-expanded',o?'true':'false');
+  }
   dds.forEach(function(dd){
-    var b=dd.querySelector('.dd-btn');
+    var b=dd.querySelector('.dd-btn'),timer=null,hoverOpenedAt=0;
+    if(canHover){
+      dd.addEventListener('mouseenter',function(){
+        clearTimeout(timer);
+        dds.forEach(function(o){if(o!==dd)setOpen(o,false);});
+        if(!dd.classList.contains('open')){setOpen(dd,true);hoverOpenedAt=Date.now();}
+      });
+      dd.addEventListener('mouseleave',function(){
+        clearTimeout(timer);
+        timer=setTimeout(function(){setOpen(dd,false);},300);
+      });
+    }
     b.addEventListener('click',function(e){
       e.stopPropagation();
+      if(Date.now()-hoverOpenedAt<800){setOpen(dd,true);return;}
       var o=!dd.classList.contains('open');
-      dds.forEach(close);
-      if(o){dd.classList.add('open');b.setAttribute('aria-expanded','true');}
+      dds.forEach(function(x){setOpen(x,false);});
+      setOpen(dd,o);
     });
     dd.addEventListener('keydown',function(e){
-      if(e.key==='Escape'&&dd.classList.contains('open')){close(dd);b.focus();}
+      if(e.key==='Escape'&&dd.classList.contains('open')){setOpen(dd,false);b.focus();}
     });
     dd.addEventListener('focusout',function(e){
-      if(!dd.contains(e.relatedTarget))close(dd);
+      if(!dd.contains(e.relatedTarget)&&!dd.matches(':hover'))setOpen(dd,false);
     });
   });
   document.addEventListener('click',function(e){
-    dds.forEach(function(dd){if(!dd.contains(e.target))close(dd);});
+    dds.forEach(function(dd){if(!dd.contains(e.target))setOpen(dd,false);});
   });
 })();
 </script>
