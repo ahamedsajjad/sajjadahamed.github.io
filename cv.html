@@ -106,51 +106,109 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 }
 </style>
 <style>
-.entry{margin:0 0 1.45rem}
-.entry:last-child{margin-bottom:0}
-.entry p{margin:0}
-.entry .meta{color:var(--muted);font-size:1rem}
-ul.plain{list-style:none;padding:0;margin:0}
-ul.plain li{
-  position:relative;padding-left:1.05rem;margin:0 0 .85rem;line-height:1.6;
-}
-ul.plain li:last-child{margin-bottom:0}
-ul.plain li::before{
-  content:"";position:absolute;left:0;top:.72em;
-  width:5px;height:5px;border-radius:50%;background:var(--accent);
-}
-.course{margin:0 0 1.05rem}
-.course:last-child{margin-bottom:0}
-.course .title{margin:0 0 .08rem;font-weight:500}
-.course .terms{margin:0;color:var(--muted);font-size:1rem}
-.row{margin:0 0 1.2rem}
-.row .k{
-  font-family:"Archivo",system-ui,sans-serif;
-  font-size:.68rem;text-transform:uppercase;letter-spacing:.13em;
-  color:var(--muted);margin:0 0 .15rem;
-}
-.row .v{margin:0}
-.dl{
+/* CV page: action buttons + inline PDF viewer */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin:0 0 1.6rem}
+.btn{
   display:inline-block;
   font-family:"Archivo",system-ui,sans-serif;
   font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;
-  color:var(--paper);background:var(--accent);
   padding:.75rem 1.3rem;border-radius:3px;
   text-decoration:none;
-  margin:.4rem 0 1.4rem;
+  border:1px solid var(--accent);
 }
-.dl:hover{background:#243B52}
-.updated{font-family:"Archivo",system-ui,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+main a.btn{text-decoration:none}
+.btn.primary{color:var(--paper);background:var(--accent)}
+.btn.primary:hover{background:#243B52;border-color:#243B52}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn.ghost:hover{background:rgba(46,74,102,.06)}
+.updated{font-family:"Archivo",system-ui,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0}
+
+/* The viewer is wider than the text column so the page is readable */
+.viewer{
+  width:min(60rem, calc(100vw - 3rem));
+  margin:0 auto;
+}
+.viewer object{
+  display:block;
+  width:100%;
+  height:85vh;
+  min-height:36rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:#fff;
+}
+.viewer .fallback{
+  padding:2rem 1.5rem;
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.92rem;
+  color:var(--muted);
+}
+.mobile-note{display:none;color:var(--muted);font-size:1rem}
+
+/* Phones and small tablets: most mobile browsers cannot show a PDF inside a page
+   (Android Chrome shows nothing; iOS shows only page 1), so show a button instead. */
+@media (max-width:760px), (hover:none) and (pointer:coarse){
+  .viewer{display:none}
+  .mobile-note{display:block}
+}
+</style>
+
+<style>
+/* Statements dropdown */
+.brand{white-space:nowrap}
+nav{align-items:center;gap:1.25rem}
+.dd{position:relative;display:flex;align-items:center}
+.dd-btn{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;
+  color:var(--muted);background:none;border:0;margin:0;cursor:pointer;line-height:1.68;
+  padding:0 0 2px;border-bottom:1px solid transparent;
+  display:inline-flex;align-items:center;gap:.35rem;line-height:inherit;
+  transition:color .15s,border-color .15s;
+}
+.dd-btn::after{
+  content:"";width:.38rem;height:.38rem;flex:none;
+  border-right:1.2px solid currentColor;border-bottom:1.2px solid currentColor;
+  transform:translateY(-.15rem) rotate(45deg);
+}
+.dd.open .dd-btn::after{transform:translateY(.08rem) rotate(-135deg)}
+.dd-btn:hover,.dd.open .dd-btn,.dd-btn.current{color:var(--ink);border-bottom-color:var(--accent)}
+.dd-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.dd-menu{
+  display:none;position:absolute;left:-1rem;top:calc(100% + .7rem);z-index:20;
+  min-width:14.5rem;padding:.45rem 0;margin:0;list-style:none;
+  background:var(--paper);border:1px solid var(--rule);border-radius:3px;
+  box-shadow:0 10px 28px rgba(27,28,30,.08);
+}
+.dd.open .dd-menu{display:block}
+nav .dd-menu a{
+  display:block;padding:.6rem 1rem;border-bottom:0;white-space:nowrap;
+}
+nav .dd-menu a:hover,nav .dd-menu a[aria-current="page"]{color:var(--ink);background:rgba(46,74,102,.06)}
+@media (prefers-reduced-motion: reduce){.dd-btn{transition:none}}
+@media (max-width:560px){
+  nav{position:relative}
+  nav{gap:.55rem 1.1rem}
+  .dd{position:static}
+  .dd-menu{left:0;right:0;top:auto;margin-top:.6rem;min-width:0}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" style="padding-bottom:0">
 
 <header class="site">
   <a class="brand" href="index.html">Sajjad Ahamed</a>
   <nav aria-label="Main">
     <a href="research.html">Research</a>
     <a href="teaching.html">Teaching</a>
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="statements-menu">Statements</button>
+      <ul class="dd-menu" id="statements-menu">
+        <li><a href="teaching-philosophy.html">Teaching Philosophy</a></li>
+        <li><a href="research-statement.html">Research Statement</a></li>
+      </ul>
+    </div>
     <a href="cv.html" aria-current="page">CV</a>
     <a href="media.html">Media</a>
     <a href="contact.html">Contact</a>
@@ -160,19 +218,57 @@ ul.plain li::before{
 <main>
   <h1 class="page">Curriculum Vitae</h1>
 
-  <p>You can download my most up-to-date CV by clicking below:</p>
+  <div class="actions">
+    <a class="btn primary" href="assets/cv.pdf?v=2026-12" download="Ahamed_CV.pdf">Download CV (PDF)</a>
+    <a class="btn ghost" href="assets/cv.pdf?v=2026-12" target="_blank" rel="noopener">Open in new tab</a>
+    <p class="updated">Last updated: December 2026</p>
+  </div>
 
-  <p><a class="dl" href="assets/cv.pdf">Download CV (PDF)</a></p>
-
-  <p class="updated">Last updated: July 2026</p>
+  <p class="mobile-note">Tap “Open in new tab” to read the CV in your browser’s PDF viewer.</p>
 
 </main>
 
+</div>
+
+<div class="viewer">
+  <object data="assets/cv.pdf?v=2026-12#navpanes=0&view=FitH" type="application/pdf" aria-label="Curriculum vitae of Sajjad Ahamed (PDF)">
+    <div class="fallback">
+      Your browser cannot display the PDF here.
+      <a href="assets/cv.pdf?v=2026-12" target="_blank" rel="noopener">Open the CV</a> or
+      <a href="assets/cv.pdf?v=2026-12" download="Ahamed_CV.pdf">download it</a>.
+    </div>
+  </object>
+</div>
+
+<div class="wrap" style="padding-top:0">
 <footer>
   <span>&copy; 2026 Sajjad Ahamed</span>
   <span>Wayne State University</span>
 </footer>
-
 </div>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.dd');
+  function close(dd){dd.classList.remove('open');dd.querySelector('.dd-btn').setAttribute('aria-expanded','false');}
+  dds.forEach(function(dd){
+    var b=dd.querySelector('.dd-btn');
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var o=!dd.classList.contains('open');
+      dds.forEach(close);
+      if(o){dd.classList.add('open');b.setAttribute('aria-expanded','true');}
+    });
+    dd.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&dd.classList.contains('open')){close(dd);b.focus();}
+    });
+    dd.addEventListener('focusout',function(e){
+      if(!dd.contains(e.relatedTarget))close(dd);
+    });
+  });
+  document.addEventListener('click',function(e){
+    dds.forEach(function(dd){if(!dd.contains(e.target))close(dd);});
+  });
+})();
+</script>
 </body>
 </html>

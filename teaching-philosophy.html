@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching Philosophy — Sajjad Ahamed</title>
+<meta name="description" content="Statement of teaching philosophy by Sajjad Ahamed, Ph.D. candidate in Political Science at Wayne State University.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FCFCFA;
+  --ink:#1B1C1E;
+  --muted:#6B6F75;
+  --accent:#2E4A66;
+  --rule:#E8E6E1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:1.075rem;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:41rem;margin:0 auto;padding:2.75rem 1.5rem 4rem}
+header.site{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:3.25rem}
+.brand{font-size:1.05rem;font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:1.5rem}
+nav a{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  color:var(--muted);
+  text-decoration:none;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+@media (prefers-reduced-motion: reduce){nav a{transition:none}}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+h1.name{
+  font-size:clamp(2.3rem,6.5vw,3.1rem);
+  font-weight:500;
+  line-height:1.08;
+  letter-spacing:-.012em;
+  margin:0 0 .7rem;
+}
+h1.page{font-size:clamp(1.9rem,5vw,2.4rem);font-weight:500;line-height:1.12;letter-spacing:-.01em;margin:0 0 2rem}
+.affil{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.92rem;
+  line-height:1.62;
+  color:var(--muted);
+  margin:0 0 2.4rem;
+}
+.affil .role{color:var(--ink);font-weight:500}
+h2.label{
+  display:flex;align-items:center;gap:.8rem;
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;
+  color:var(--muted);margin:0 0 1.2rem;
+}
+h2.label::before{content:"";width:1.5rem;height:1px;background:var(--accent);flex:none}
+h3.sub{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.8rem;font-weight:600;letter-spacing:.03em;
+  color:var(--ink);margin:0 0 .9rem;
+}
+p{margin:0 0 1.15rem}
+main a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(46,74,102,.35);transition:text-decoration-color .15s}
+main a:hover{text-decoration-color:var(--accent)}
+em,i{font-style:italic}
+section{margin:0 0 2.9rem}
+section:last-of-type{margin-bottom:2rem}
+footer{
+  margin-top:3.5rem;
+  padding-top:1.4rem;
+  border-top:1px solid var(--rule);
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+@media (max-width:560px){
+  header.site{flex-direction:column;gap:.9rem}
+  nav{gap:1.1rem;flex-wrap:wrap}
+}
+</style>
+<style>
+.byline{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.92rem;color:var(--muted);letter-spacing:.02em;
+  margin:0 0 2.6rem;padding-bottom:1.6rem;border-bottom:1px solid var(--rule);
+}
+.statement p{margin:0 0 1.35rem}
+.statement p:last-child{margin-bottom:0}
+</style>
+
+<style>
+/* Statements dropdown */
+.brand{white-space:nowrap}
+nav{align-items:center;gap:1.25rem}
+.dd{position:relative;display:flex;align-items:center}
+.dd-btn{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;
+  color:var(--muted);background:none;border:0;margin:0;cursor:pointer;line-height:1.68;
+  padding:0 0 2px;border-bottom:1px solid transparent;
+  display:inline-flex;align-items:center;gap:.35rem;line-height:inherit;
+  transition:color .15s,border-color .15s;
+}
+.dd-btn::after{
+  content:"";width:.38rem;height:.38rem;flex:none;
+  border-right:1.2px solid currentColor;border-bottom:1.2px solid currentColor;
+  transform:translateY(-.15rem) rotate(45deg);
+}
+.dd.open .dd-btn::after{transform:translateY(.08rem) rotate(-135deg)}
+.dd-btn:hover,.dd.open .dd-btn,.dd-btn.current{color:var(--ink);border-bottom-color:var(--accent)}
+.dd-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.dd-menu{
+  display:none;position:absolute;left:-1rem;top:calc(100% + .7rem);z-index:20;
+  min-width:14.5rem;padding:.45rem 0;margin:0;list-style:none;
+  background:var(--paper);border:1px solid var(--rule);border-radius:3px;
+  box-shadow:0 10px 28px rgba(27,28,30,.08);
+}
+.dd.open .dd-menu{display:block}
+nav .dd-menu a{
+  display:block;padding:.6rem 1rem;border-bottom:0;white-space:nowrap;
+}
+nav .dd-menu a:hover,nav .dd-menu a[aria-current="page"]{color:var(--ink);background:rgba(46,74,102,.06)}
+@media (prefers-reduced-motion: reduce){.dd-btn{transition:none}}
+@media (max-width:560px){
+  nav{position:relative}
+  nav{gap:.55rem 1.1rem}
+  .dd{position:static}
+  .dd-menu{left:0;right:0;top:auto;margin-top:.6rem;min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Sajjad Ahamed</a>
+  <nav aria-label="Main">
+    <a href="research.html">Research</a>
+    <a href="teaching.html">Teaching</a>
+    <div class="dd">
+      <button class="dd-btn current" type="button" aria-expanded="false" aria-controls="statements-menu">Statements</button>
+      <ul class="dd-menu" id="statements-menu">
+        <li><a href="teaching-philosophy.html" aria-current="page">Teaching Philosophy</a></li>
+        <li><a href="research-statement.html">Research Statement</a></li>
+      </ul>
+    </div>
+    <a href="cv.html">CV</a>
+    <a href="media.html">Media</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="name">Teaching Philosophy</h1>
+  <p class="byline">by Sajjad Ahamed</p>
+
+  <article class="statement">
+    <p>My teaching approach centers on motivating students to become active and independent learners. I do this by connecting theories and methods to real political problems so that students can understand not only what they are learning, but also why it matters and how it can be applied. This approach guides my teaching across both theory and methods courses. I believe students are more motivated to learn when they can see the purpose of a concept, participate actively in the learning process, and develop the confidence to use what they learn beyond a particular assignment or course. In political science, this also means learning to examine competing explanations, evaluate evidence, and understand why political actors may reach different conclusions or make different choices. To support this process, I organize my teaching around four strategies that promote engagement, problem-solving, application, and continued intellectual development.</p>
+
+    <p>My first teaching strategy is to create a sense of community in the classroom so that students feel that they belong in the learning process. As a first-generation college student, I understand that students do not all enter college with the same familiarity with academic expectations or the same time and resources. Many balance coursework with employment, family responsibilities, financial pressures, and uncertainty about whether they fully belong in academic spaces. I therefore create multiple ways for students to contribute and encourage them to see their classmates as part of the learning process. Rather than using discussion simply for participation, I structure activities around a common political problem, case, or set of evidence and ask students to compare interpretations, identify disagreements, and develop responses together. I also use activity-based assignments, such as creating an infographic on a political conflict or problem, which requires students to identify essential evidence, organize information, and communicate complex ideas clearly to a broader audience. My teaching goals operate at three levels: building individual confidence and analytical skills at the micro level, encouraging collaborative learning at the meso level, and connecting classroom learning to broader political and social problems at the macro level.</p>
+
+    <p>My second teaching strategy is to motivate students through experiential and social learning. I believe students learn more effectively when they can reflect on their own work, receive feedback, and see that their ideas are taken seriously. For major assignments, I encourage students to think about what worked well, what could be improved, and how they would approach the task differently the next time. I also create opportunities for students to learn from one another through peer feedback and collaborative activities. When students review a classmate’s argument, research design, or interpretation of evidence, they not only provide constructive feedback but also reconsider their own choices. I use discussions of recent political events in a similar way. Students are encouraged to examine how different political actors or theoretical perspectives interpret the same event, identify where their explanations diverge, and distinguish evidence-based analysis from speculation. This allows them to discuss politically sensitive issues more confidently while learning to support their arguments with facts and engage respectfully with competing views. Together, these practices create a culture of social learning in which students exchange ideas, question assumptions, and become more comfortable with reflection and revision. My goal is to help students become reflective and self-directed learners who can learn from both their own experiences and the perspectives of others.</p>
+
+    <p>My third teaching strategy is to promote active learning through problem-solving. I design learning goals that move students from understanding a concept to using it to investigate a real political or research problem. Depending on the course, students may be asked to explain a political outcome, evaluate alternative policy choices, design a research strategy, or determine what evidence would support an argument. I use practical examples to make this process concrete (e.g., a political crisis, a conflict case, or the measurement of a political concept). In my methods courses, I begin with a political puzzle rather than a formula. Students move from a research question to a hypothesis, then to concepts, variables, data, and interpretation. I also ask them to think about how they would construct or collect their own data rather than assuming that datasets simply appear ready for analysis. This helps them understand that measurement and research design involve substantive choices. I intentionally set goals beyond the immediate assignment by encouraging students to consider whether strong work could develop into a conference presentation, independent research project, applied strategy paper, or policy product. My goal is to help students see themselves as capable of using political science to investigate problems and produce knowledge.</p>
+
+    <p>Finally, I ask myself a simple question. How do I know that students are actually learning? I use assessment as a way to answer that question and to help students recognize their own progress. I combine formative and summative assessments so that evaluation is not limited to a final grade. For summative assessment, I use final papers, presentations, exams, and other major assignments to evaluate how well students can apply what they have learned throughout the course. I use clear rubrics so that students understand the expectations and how their work connects to the course learning goals. Clear rubrics help students understand what is expected and how their work will be evaluated, while formative assessments allow me to identify where students are struggling and respond before those difficulties become larger problems. Short exercises, draft submissions, research updates, and feedback on early stages also give students opportunities to revise their work and learn from the process. I use scaffolding especially for assignments that may initially appear difficult or overwhelming. For a research paper, for example, students begin by identifying a topic and research question, then develop a preliminary argument, complete a research progress report, present their work, and finally submit the paper. Each stage introduces a manageable task while building toward the larger project. This approach also allows students to use feedback from one stage in the next. By making assessment continuous and transparent, I want students to see evaluation as part of their intellectual development rather than simply as a judgment of their final performance.</p>
+
+    <p>Overall, I see learning as a retrospective process. Students often understand the value of an earlier exercise only after they use that skill in a later assignment, just as instructors improve by looking back at where students struggled and adjusting how we teach. My responsibility is not only to present knowledge, but to design a sequence of experiences that allows students to recognize their own intellectual development. I hope to continue using these four strategies as I develop courses that grow from my research and professional expertise in international relations, international security, conflict analysis, and political methodology. Across these areas, my aim remains the same: to motivate students to learn by giving them meaningful problems, treating their ideas as part of the learning process, and helping them leave the classroom better prepared to analyze political choices, evidence, and disagreement.</p>
+  </article>
+</main>
+
+<footer>
+  <span>&copy; 2026 Sajjad Ahamed</span>
+  <span>Wayne State University</span>
+</footer>
+
+</div>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.dd');
+  function close(dd){dd.classList.remove('open');dd.querySelector('.dd-btn').setAttribute('aria-expanded','false');}
+  dds.forEach(function(dd){
+    var b=dd.querySelector('.dd-btn');
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var o=!dd.classList.contains('open');
+      dds.forEach(close);
+      if(o){dd.classList.add('open');b.setAttribute('aria-expanded','true');}
+    });
+    dd.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&dd.classList.contains('open')){close(dd);b.focus();}
+    });
+    dd.addEventListener('focusout',function(e){
+      if(!dd.contains(e.relatedTarget))close(dd);
+    });
+  });
+  document.addEventListener('click',function(e){
+    dds.forEach(function(dd){if(!dd.contains(e.target))close(dd);});
+  });
+})();
+</script>
+</body>
+</html>

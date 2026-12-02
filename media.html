@@ -142,6 +142,47 @@ ul.plain li::before{
 .dl:hover{background:#243B52}
 .updated{font-family:"Archivo",system-ui,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
 </style>
+
+<style>
+/* Statements dropdown */
+.brand{white-space:nowrap}
+nav{align-items:center;gap:1.25rem}
+.dd{position:relative;display:flex;align-items:center}
+.dd-btn{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;
+  color:var(--muted);background:none;border:0;margin:0;cursor:pointer;line-height:1.68;
+  padding:0 0 2px;border-bottom:1px solid transparent;
+  display:inline-flex;align-items:center;gap:.35rem;line-height:inherit;
+  transition:color .15s,border-color .15s;
+}
+.dd-btn::after{
+  content:"";width:.38rem;height:.38rem;flex:none;
+  border-right:1.2px solid currentColor;border-bottom:1.2px solid currentColor;
+  transform:translateY(-.15rem) rotate(45deg);
+}
+.dd.open .dd-btn::after{transform:translateY(.08rem) rotate(-135deg)}
+.dd-btn:hover,.dd.open .dd-btn,.dd-btn.current{color:var(--ink);border-bottom-color:var(--accent)}
+.dd-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.dd-menu{
+  display:none;position:absolute;left:-1rem;top:calc(100% + .7rem);z-index:20;
+  min-width:14.5rem;padding:.45rem 0;margin:0;list-style:none;
+  background:var(--paper);border:1px solid var(--rule);border-radius:3px;
+  box-shadow:0 10px 28px rgba(27,28,30,.08);
+}
+.dd.open .dd-menu{display:block}
+nav .dd-menu a{
+  display:block;padding:.6rem 1rem;border-bottom:0;white-space:nowrap;
+}
+nav .dd-menu a:hover,nav .dd-menu a[aria-current="page"]{color:var(--ink);background:rgba(46,74,102,.06)}
+@media (prefers-reduced-motion: reduce){.dd-btn{transition:none}}
+@media (max-width:560px){
+  nav{position:relative}
+  nav{gap:.55rem 1.1rem}
+  .dd{position:static}
+  .dd-menu{left:0;right:0;top:auto;margin-top:.6rem;min-width:0}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -151,6 +192,13 @@ ul.plain li::before{
   <nav aria-label="Main">
     <a href="research.html">Research</a>
     <a href="teaching.html">Teaching</a>
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="statements-menu">Statements</button>
+      <ul class="dd-menu" id="statements-menu">
+        <li><a href="teaching-philosophy.html">Teaching Philosophy</a></li>
+        <li><a href="research-statement.html">Research Statement</a></li>
+      </ul>
+    </div>
     <a href="cv.html">CV</a>
     <a href="media.html" aria-current="page">Media</a>
     <a href="contact.html">Contact</a>
@@ -184,5 +232,29 @@ ul.plain li::before{
 </footer>
 
 </div>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.dd');
+  function close(dd){dd.classList.remove('open');dd.querySelector('.dd-btn').setAttribute('aria-expanded','false');}
+  dds.forEach(function(dd){
+    var b=dd.querySelector('.dd-btn');
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var o=!dd.classList.contains('open');
+      dds.forEach(close);
+      if(o){dd.classList.add('open');b.setAttribute('aria-expanded','true');}
+    });
+    dd.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&dd.classList.contains('open')){close(dd);b.focus();}
+    });
+    dd.addEventListener('focusout',function(e){
+      if(!dd.contains(e.relatedTarget))close(dd);
+    });
+  });
+  document.addEventListener('click',function(e){
+    dds.forEach(function(dd){if(!dd.contains(e.target))close(dd);});
+  });
+})();
+</script>
 </body>
 </html>
